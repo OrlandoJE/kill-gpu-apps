@@ -2,7 +2,20 @@
 
 Ever struggle with "Applications running on this GPU"?
 
-## Add function to profile
+After adding this function, everytime you want to kill the apps running on the GPU simply type `KillGpuApps` on PowerShell terminal.
+
+## Running script to add function
+
+Run the following in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+irm https://raw.githubusercontent.com/OrlandoJE/kill-gpu-apps/refs/heads/main/gpuApps.ps1 | iex
+```
+
+> This enables running scripts, downloads `gpuApps.ps1` from this repository and then adds it to PowerShell's profile
+
+## Manually add function to profile
 
 In PowerShell, run:
 
@@ -56,5 +69,3 @@ function KillGpuApps {
     }
 }
 ```
-
-Everytime you want to kill the apps running on the GPU simply type `KillGpuApps` on PowerShell terminal.
